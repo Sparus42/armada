@@ -2,7 +2,9 @@
 -- so gamescope synthesizes one and identifies the display through
 -- GAMESCOPE_INTERNAL_DEVICE_ID; this profile supplies the panel's
 -- colorimetry and HDR capability. Refresh rates come from the kernel
--- mode list. Steam owns HDR behavior at runtime.
+-- mode list. Steam owns HDR behavior at runtime. On the Thor only the top
+-- panel (DSI-2) is an ICNA3520: the bottom gamescope also runs with the
+-- Thor's device id, and its DSI-1 panel has its own profile.
 gamescope.config.known_displays.armada_ayn_icna3520_oled = {
     pretty_name = "AYN ICNA3520 internal OLED",
     colorimetry = {
@@ -19,7 +21,8 @@ gamescope.config.known_displays.armada_ayn_icna3520_oled = {
         min_content_light_level = 0.002,
     },
     matches = function(display)
-        if (display.device_id == "ayn-odin-3" or display.device_id == "ayn-thor")
+        if (display.device_id == "ayn-odin-3"
+            or (display.device_id == "ayn-thor" and display.connector == "DSI-2"))
             and display.internal and not display.has_edid then
             return 6000
         end

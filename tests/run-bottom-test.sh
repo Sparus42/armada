@@ -28,6 +28,7 @@ env_file="$tmp/env"
 
 printf '%s\n' \
     '#!/usr/bin/env bash' \
+    'printf '\''ARMADA_DEVICE_ID=%q\n'\'' "${TEST_DEVICE_ID-ayn-thor}"' \
     'printf '\''ARMADA_SECONDARY_CONNECTOR=%q\n'\'' "${TEST_SECONDARY_CONNECTOR-DSI-1}"' \
     'printf '\''ARMADA_SECONDARY_TOUCHSCREEN=%q\n'\'' "${TEST_SECONDARY_TOUCHSCREEN-bottom_touchscreen}"' \
     'printf '\''ARMADA_PANEL_ORIENTATION=%q\n'\'' "${TEST_PANEL_ORIENTATION-right}"' \
@@ -36,7 +37,7 @@ printf '%s\n' \
     >"$device_env"
 printf '%s\n' \
     '#!/usr/bin/env bash' \
-    'printf '\''%s\n'\'' "${DISPLAY-unset}" "${WAYLAND_DISPLAY-unset}" "${GAMESCOPE_WAYLAND_DISPLAY-unset}" "${GAMESCOPE_FORCE_LINEAR_OUTPUT-unset}" >"$ENV_FILE"' \
+    'printf '\''%s\n'\'' "${DISPLAY-unset}" "${WAYLAND_DISPLAY-unset}" "${GAMESCOPE_WAYLAND_DISPLAY-unset}" "${GAMESCOPE_INTERNAL_DEVICE_ID-unset}" "${GAMESCOPE_FORCE_LINEAR_OUTPUT-unset}" >"$ENV_FILE"' \
     'printf '\''%s\0'\'' "$@" >"$ARGS_FILE"' \
     >"$gamescope"
 chmod +x "$device_env" "$gamescope"
@@ -77,7 +78,8 @@ expected=(
 for i in "${!expected[@]}"; do
     [[ "${actual[$i]}" == "${expected[$i]}" ]]
 done
-[[ "$(<"$env_file")" == $'unset\nunset\nunset\nunset' ]]
+# The device id lets the bottom panel match its gamescope panel profile.
+[[ "$(<"$env_file")" == $'unset\nunset\nunset\nayn-thor\nunset' ]]
 
 # The Duo's landscape bottom panel must not inherit its portrait top rotation.
 env \

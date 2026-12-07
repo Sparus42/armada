@@ -2,7 +2,8 @@
 -- top display. It exposes no EDID, so gamescope synthesizes one and identifies
 -- the display through GAMESCOPE_INTERNAL_DEVICE_ID; this profile supplies the
 -- panel's colorimetry (nominal DCI-P3, not measured) and HDR capability.
--- Steam owns HDR behavior at runtime.
+-- Steam owns HDR behavior at runtime. The Pocket DS bottom gamescope also runs
+-- with the device id, so only the top panel (DSI-1) matches there.
 gamescope.config.known_displays.armada_ayn_icna3512_oled = {
     pretty_name = "ICNA3512 internal OLED",
     colorimetry = {
@@ -21,7 +22,7 @@ gamescope.config.known_displays.armada_ayn_icna3512_oled = {
     matches = function(display)
         if (display.device_id == "ayn-odin-2-portal"
             or display.device_id == "ayaneo-pocket-evo"
-            or display.device_id == "ayaneo-pocket-ds")
+            or (display.device_id == "ayaneo-pocket-ds" and display.connector == "DSI-1"))
             and display.internal and not display.has_edid then
             return 6000
         end

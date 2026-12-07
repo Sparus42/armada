@@ -25,6 +25,9 @@ if [[ "${ARMADA_SECONDARY_FORCE_LINEAR:-0}" == 1 ]]; then
 fi
 
 unset DISPLAY WAYLAND_DISPLAY GAMESCOPE_WAYLAND_DISPLAY
+# Lets panel profiles (gamescope/scripts/10-armada) match the EDID-less bottom
+# panel by device id and connector, as gamescope-session does for the top one.
+export GAMESCOPE_INTERNAL_DEVICE_ID="${ARMADA_DEVICE_ID:-}"
 export ARMADA_BOTTOM_GAMESCOPE_PID=$$
 exec "$gamescope" \
     --backend drm \
